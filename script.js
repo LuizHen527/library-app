@@ -160,16 +160,14 @@ function toggleHaveRead(id) {
 
 // -------------- TESTING --------------
 
-createBook("Initial D", "Shuichi Shigeno", 1995, false);
-createBook("Moby Dick", "Herman Melville", 1851, true);
-createBook("Dom Casmurro", "Machado de Assis", 1899, false);
-createBook("1984", "George Orwell", 1949, true);
-createBook("O Pequeno Príncipe", "Antoine de Saint-Exupéry", 1943, false);
-createBook("Orgulho e Preconceito", "Jane Austen", 1813, true);
-createBook("Cem Anos de Solidão", "Gabriel García Márquez", 1967, false);
-createBook("O Hobbit", "J.R.R. Tolkien", 1937, true);
-createBook("Grande Sertão: Veredas", "João Guimarães Rosa", 1956, false);
-createBook("O Alquimista", "Paulo Coelho", 1988, true);
-createBook("Crime e Castigo", "Fiódor Dostoiévski", 1866, false);
+createBook("The Great Gatsby", "F. Scott Fitzgerald", 1925, true);
+createBook("To Kill a Mockingbird", "Harper Lee", 1960, true);
+createBook("Brave New World", "Aldous Huxley", 1932, true);
+createBook("The Catcher in the Rye", "J.D. Salinger", 1951, true);
+createBook("The Lord of the Rings", "J.R.R. Tolkien", 1954, true);
+createBook("Pride and Prejudice", "Jane Austen", 1813);
+createBook("Animal Farm", "George Orwell", 1945);
+createBook("The Picture of Dorian Gray", "Oscar Wilde", 1890);
+createBook("Wuthering Heights", "Emily Brontë", 1847);
 
 displayBooks(myLibrary);
