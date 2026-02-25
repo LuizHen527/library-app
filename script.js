@@ -31,25 +31,44 @@ function displayBooks(libraryArray) {
 
     for (const book of libraryArray) {
         const card = document.createElement("div");
+        const infoDiv = document.createElement("div");
+        const buttonDiv = document.createElement("div");
         const title = document.createElement("p");
         const author = document.createElement("p");
         const date = document.createElement("p");
+        const buttonDelete = document.createElement("img");
+
+        buttonDelete.classList = "button-delete";
+        buttonDelete.src = "./assets/delete.svg";
+
+        buttonDiv.appendChild(buttonDelete);
+        buttonDiv.id = book.id;
 
         title.textContent = book.title;
         author.textContent = book.author;
         date.textContent = book.releaseDate;
 
-        card.appendChild(title);
-        card.appendChild(author);
-        card.appendChild(date);
+        infoDiv.appendChild(title);
+        infoDiv.appendChild(author);
+        infoDiv.appendChild(date);
+
 
         if (book.haveRead) {
             const haveRead = document.createElement("p");
-            haveRead.textContent = "I have read this book.";
-            haveRead.classList.add("have-read")
+            const buttonUnread = document.createElement("button");
 
-            card.appendChild(haveRead);
+            buttonUnread.innerText = "Unread";
+            buttonUnread.classList = "unread-button";
+
+            haveRead.textContent = "I have read this book.";
+            haveRead.classList.add("have-read");
+
+            infoDiv.appendChild(haveRead);
+            buttonDiv.appendChild(buttonUnread);
         }
+        
+        card.appendChild(infoDiv);
+        card.appendChild(buttonDiv);
 
         card.classList.add("card")
 

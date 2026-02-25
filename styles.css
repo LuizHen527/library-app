@@ -67,18 +67,27 @@ body {
     padding: 1rem;
     box-shadow: #C0C0C0 3px 5px 5px;  
     height: 10rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.card > p:first-child {
+.card > div:first-child > p:first-child {
     font-weight: 700;
     font-size: 1.4rem;
     margin-bottom: .3rem;
 }
 
-.card > p + p,
-.card > p + p + p {
+.card > div:first-child > p + p,
+.card > div:first-child > p + p + p {
     font-weight: 400;
     font-size: .9rem;
+}
+
+.card > div + div {
+    display: flex;
+    justify-content: end;
+    gap: .5rem;
 }
 
 .have-read {
@@ -116,7 +125,8 @@ body {
     font-size: .85rem;
 }
 
-button:hover {
+button:hover,
+.button-delete:hover {
     cursor: pointer;
 }
 
@@ -126,4 +136,20 @@ button:hover {
 
 #form-container > h2 {
     margin-top: 1.2rem;
+}
+
+.button-delete {
+    width: 1.5rem;
+}
+
+.unread-button {
+    background-color: white;
+    padding: .1rem .5rem;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+
+.unread-button:hover {
+    background-color: grey;
+    color: white;
 }
