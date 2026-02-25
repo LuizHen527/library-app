@@ -57,6 +57,16 @@ function displayBooks(libraryArray) {
     
 }
 
+function showForm() {
+    const formContainer = document.getElementById("form-container");
+
+    if (formContainer.style.display != "none") {
+        formContainer.style.display = "none";
+    } else {
+        formContainer.style.display = "flex";
+    }
+}
+
 
 
 
