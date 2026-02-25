@@ -1,6 +1,6 @@
 
 const newBookForm = document.getElementById("form-new-book");
-const myLibrary = []
+let myLibrary = []
 
 class Book {
     constructor(title, author, releaseDate, haveRead) {
@@ -40,6 +40,13 @@ function displayBooks(libraryArray) {
 
         buttonDelete.classList = "button-delete";
         buttonDelete.src = "./assets/delete.svg";
+        buttonDelete.dataset.id = book.id;
+
+        buttonDelete.addEventListener("click", (event) => {
+            let id = event.currentTarget.dataset.id;
+
+            deleteBook(id);
+        })
 
         buttonDiv.appendChild(buttonDelete);
         buttonDiv.id = book.id;
@@ -109,7 +116,14 @@ newBookForm.addEventListener("submit", (event) => {
     showForm();
 
     displayBooks(myLibrary);
-})
+});
+
+function deleteBook(id) {
+
+    myLibrary = myLibrary.filter(book => book.id !== id);    
+
+    displayBooks(myLibrary);
+}
 
 
 
