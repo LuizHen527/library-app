@@ -11,6 +11,14 @@ class Book {
         this.haveRead = haveRead;
     }
 
+    toggleHaveRead() {
+        if (this.haveRead) {
+            this.haveRead = false;
+        } else {
+            this.haveRead = true;
+        }
+    }
+
     toString() {
         return `id: ${this.id}, title: ${this.title}, author: ${this.author}, date: ${this.releaseDate}.`;
     };
@@ -37,10 +45,14 @@ function displayBooks(libraryArray) {
         const author = document.createElement("p");
         const date = document.createElement("p");
         const buttonDelete = document.createElement("img");
+        const buttonUnread = document.createElement("button");
+
+        buttonUnread.classList = "unread-button";
 
         buttonDelete.classList = "button-delete";
         buttonDelete.src = "./assets/delete.svg";
         buttonDelete.dataset.id = book.id;
+        buttonUnread.dataset.id = book.id;
 
         buttonDelete.addEventListener("click", (event) => {
             let id = event.currentTarget.dataset.id;
@@ -62,17 +74,25 @@ function displayBooks(libraryArray) {
 
         if (book.haveRead) {
             const haveRead = document.createElement("p");
-            const buttonUnread = document.createElement("button");
 
             buttonUnread.innerText = "Unread";
-            buttonUnread.classList = "unread-button";
 
             haveRead.textContent = "I have read this book.";
             haveRead.classList.add("have-read");
 
             infoDiv.appendChild(haveRead);
-            buttonDiv.appendChild(buttonUnread);
+            
+        } else {
+            buttonUnread.innerText = "Read";
         }
+
+        buttonUnread.addEventListener("click", (event) => {
+            let id = event.currentTarget.dataset.id;
+
+            toggleHaveRead(id);
+        })
+
+        buttonDiv.appendChild(buttonUnread);
         
         card.appendChild(infoDiv);
         card.appendChild(buttonDiv);
@@ -121,6 +141,17 @@ newBookForm.addEventListener("submit", (event) => {
 function deleteBook(id) {
 
     myLibrary = myLibrary.filter(book => book.id !== id);    
+
+    displayBooks(myLibrary);
+}
+
+function toggleHaveRead(id) {
+    
+    for (const book of myLibrary) {
+        if (book.id == id) {
+            book.toggleHaveRead();
+        }
+    }
 
     displayBooks(myLibrary);
 }
