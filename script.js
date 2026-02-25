@@ -1,5 +1,5 @@
 
-
+const newBookForm = document.getElementById("form-new-book");
 const myLibrary = []
 
 class Book {
@@ -21,11 +21,13 @@ function createBook(title, author, releaseDate, haveRead) {
 
     let book = new Book(title, author, releaseDate, haveRead);
 
-    myLibrary.push(book);
+    myLibrary.unshift(book);
 }
 
 function displayBooks(libraryArray) {
     const cardContainer = document.querySelector(".cards-container");
+
+    cardContainer.innerHTML = "";
 
     for (const book of libraryArray) {
         const card = document.createElement("div");
@@ -67,7 +69,28 @@ function showForm() {
     }
 }
 
+newBookForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
+    const formData = new FormData(newBookForm);
+
+    let title = formData.get("title");
+    let author = formData.get("author");
+    let year = formData.get("release-date");
+    let haveRead = formData.get("have-read");
+
+    if (haveRead == null) {
+        haveRead = false;
+    } else {
+        haveRead = true;
+    }
+    
+    createBook(title, author, year, haveRead)
+
+    showForm();
+
+    displayBooks(myLibrary);
+})
 
 
 
@@ -86,11 +109,3 @@ createBook("O Alquimista", "Paulo Coelho", 1988, true);
 createBook("Crime e Castigo", "Fiódor Dostoiévski", 1866, false);
 
 displayBooks(myLibrary);
-
-console.log("Livros:");
-
-for (const book of myLibrary) {
-    console.log(`${book}`);
-}
-
-

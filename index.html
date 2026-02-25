@@ -20,10 +20,10 @@
           <img src="./assets/book.svg" alt="" /> New
         </button>
 
-        <div id="form-container" class="column gap">
+        <div style="display: none;" id="form-container" class="column gap">
           <h2>New book</h2>
 
-          <form class="new-book-form font-base">
+          <form id="form-new-book" class="new-book-form font-base">
             <div class="column gap-small">
               <label for="title-book">Title</label>
               <input class="text-input" type="text" id="title-book" name="title" required />
@@ -41,7 +41,7 @@
               <label for="have-read">Have you read this book?</label>
               <input type="checkbox" id="have-read" name="have-read" />
             </div>
-            <button class="send-button font-base">Send</button>
+            <button type="submit" class="send-button font-base">Send</button>
           </form>
         </div>
       </div>
