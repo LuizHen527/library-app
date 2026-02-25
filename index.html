@@ -1,45 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
 
     <title>Library</title>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <div class="container">
-            <button class="button">New Book</button>
+      <div class="container">
+        <button class="new-book-button font-base" type="button">
+          <img src="./assets/book.svg" alt="" /> New
+        </button>
 
-            <div>
-                <form>
-                    <div>
-                        <label for="title-book">Title</label>
-                        <input type="text" id="title-book" name="title" required>
-                    </div>
+        <div class="column gap">
+          <h2>New book</h2>
 
-                    <div>
-                        <label for="author-book">Author</label>
-                        <input type="text" id="author-book" name="author" required>
-                    </div>
-
-                    <div>
-                        <label for="date-book">Release Date</label>
-                        <input type="text" id="date-book" name="release-date" required>
-                    </div>
-                </form>
+          <form class="new-book-form font-base">
+            <div class="column gap-small">
+              <label for="title-book">Title</label>
+              <input class="text-input" type="text" id="title-book" name="title" required />
             </div>
-        </div>
-    </header>
-    
-    <div class="cards-container">
+            <div class="column gap-small>
+              <label for="author-book">Author</label>
+              <input class="text-input" type="text" id="author-book" name="author" required />
+            </div>
 
-    </div>
+            <div class="column gap-small">
+              <label for="date-book">Release Date (Year)</label>
+              <input class="text-input" type="number" id="date-book" name="release-date" required />
+            </div>
+            <div class="flex gap">
+              <label for="have-read">Have you read this book?</label>
+              <input type="checkbox" id="have-read" name="have-read" />
+            </div>
+            <button class="send-button font-base">Send</button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <main class="container column gap">
+      <h2>Books</h2>
+
+      <div class="cards-container"></div>
+    </main>
 
     <script src="./script.js"></script>
-</body>
+  </body>
 </html>
